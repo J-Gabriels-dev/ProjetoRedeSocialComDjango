@@ -1,7 +1,6 @@
 from django import forms
 from .models import Profile
 from django.contrib.auth.models import User
-
 class LoginForm(forms.Form):
     username = forms.CharField()
     password = forms.CharField(widget=forms.PasswordInput)
@@ -25,7 +24,7 @@ class ProfileEditForm(forms.ModelForm):
     class Meta:
         model = Profile
         fields = ["date_of_birth", "photo"]
-class UserRegistartionForm(forms.ModelForm):
+class UserRegistrationForm(forms.ModelForm):
     password = forms.CharField(
         label="Password",
         widget=forms.PasswordInput
@@ -41,7 +40,7 @@ class UserRegistartionForm(forms.ModelForm):
 
     def clean_password2(self):
         cd = self.cleaned_data
-        if cd["password" ] != cd["password"]:
+        if cd["password" ] != cd["password2"]:
             raise forms.ValidationError("Passwords don't match.")
         return cd["password2"]
 

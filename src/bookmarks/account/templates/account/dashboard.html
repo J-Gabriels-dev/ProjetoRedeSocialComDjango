@@ -1,9 +1,14 @@
-{% extends "account/base.html" %}
-
-{% block title %}Dashboard{% endblock %}
-
+﻿{% extends "account/base.html" %}
+{% block title %}Painel{% endblock %}
 {% block content %}
-  <h1>Dashboard</h1>
-  <p>Welcome to your dashboard. You can <a href="{% url "edit" %}">edit your profile </a> or <a href="{% url "password_change"}">change your password</a>
-  </p>
+<h1>Painel</h1>
+{% with total_images_created=request.user.images_created.count %}
+<p>Você salvou {{ total_images_created }} imagem{{ total_images_created|pluralize }}.</p>
+{% endwith %}
+<p>Arraste este botão para a barra de favoritos para salvar imagens de outros sites: <a href="javascript:{% include 'bookmarklet_launcher.js' %}" class="button">Salvar imagem</a></p>
+<p>Você também pode <a href="{% url 'edit' %}">editar seu perfil</a> ou <a href="{% url 'password_change' %}">alterar sua senha</a>.</p>
+<h2>Atividade recente</h2>
+<div id="action-list">
+  {% for action in actions %}{% include "actions/action/detail.html" %}{% empty %}<p>Ainda não há atividades para mostrar.</p>{% endfor %}
+</div>
 {% endblock %}
